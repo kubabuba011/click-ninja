@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, width=device-width">
+<title>CLICK RUSH</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene">
+
+  <header class="topbar">
+    <div class="brand">CLICK<span>RUSH</span></div>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+  </header>
+
+  <main id="menuScreen" class="screen active">
+    <h1 class="hero-title">HOW FAST<br>ARE YOUR<br>CLICKS?</h1>
+    <p class="hero-sub">Tap the target as many times as you can. Pick a mode to start.</p>
+
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="normal">
+        <span class="mode-name">NORMAL</span>
+        <span class="mode-desc">5 second sprint</span>
+      </button>
+      <button class="mode-card" data-mode="endless">
+        <span class="mode-name">ENDLESS</span>
+        <span class="mode-desc">No timer, no mercy</span>
+      </button>
+      <button class="mode-card" data-mode="practice">
+        <span class="mode-name">PRACTICE</span>
+        <span class="mode-desc">Warm up, no score</span>
+      </button>
+    </div>
+
+    <p class="best-score">Best CPS: <span id="bestScore">0.00</span></p>
+  </main>
+
+  <main id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-stat">
+        <span class="hud-label">TIME</span>
+        <span class="hud-value" id="timeLeft">5.0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">CLICKS</span>
+        <span class="hud-value" id="clickCount">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">CPS</span>
+        <span class="hud-value" id="liveCps">0.00</span>
+      </div>
+    </div>
+
+    <button id="target" class="target" aria-label="Click target">
+      <img src="assets/icon.svg" alt="" draggable="false">
+    </button>
+
+    <button id="quitBtn" class="ghost-btn">End</button>
+  </main>
+
+  <main id="resultScreen" class="screen">
+    <p class="result-eyebrow">RESULT</p>
+    <h2 class="result-cps" id="resultCps">0.00</h2>
+    <p class="result-label">clicks per second</p>
+    <div class="result-details">
+      <p><span id="resultClicks">0</span> clicks in <span id="resultTime">0</span>s</p>
+    </div>
+    <p class="result-new-best" id="newBestBadge" hidden>New best!</p>
+    <div class="result-actions">
+      <button id="retryBtn" class="primary-btn">Try Again</button>
+      <button id="menuBtn" class="ghost-btn">Menu</button>
+    </div>
+  </main>
+
+</div>
+
+<div id="settingsPanel" class="settings-panel">
+  <div class="settings-card">
+    <h3>Settings</h3>
+    <label class="settings-row">
+      <span>Sound</span>
+      <input type="checkbox" id="soundToggle" checked>
+    </label>
+    <label class="settings-row">
+      <span>Volume</span>
+      <input type="range" id="volumeSlider" min="0" max="100" value="70">
+    </label>
+    <label class="settings-row">
+      <span>Normal mode length (s)</span>
+      <input type="number" id="durationInput" min="1" max="60" value="5">
+    </label>
+    <button id="closeSettings" class="primary-btn">Done</button>
+  </div>
+</div>
+
+<audio id="clickSound" src="assets/click.wav" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
